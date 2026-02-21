@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Care Connect - Smart Rural Healthcare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; }
+    a { text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: #059669; }
+    .nav { display: flex; gap: 2rem; }
+    .nav a { color: #475569; font-weight: 500; transition: color 0.2s; }
+    .nav a:hover { color: #059669; }
+    .btn-cta { padding: 0.6rem 1.25rem; background: #059669; color: white; font-weight: 600; border-radius: 12px; transition: background 0.2s, box-shadow 0.2s; }
+    .btn-cta:hover { background: #047857; box-shadow: 0 4px 12px rgba(5,150,105,0.4); }
+
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920') center/cover no-repeat;
+    }
+    .hero-content { max-width: 900px; text-align: center; color: white; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; }
+    .hero p { font-size: 1.25rem; opacity: 0.95; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn-hero { display: inline-block; padding: 1rem 2.5rem; background: #059669; color: white; font-weight: 700; font-size: 1.125rem; border-radius: 12px; transition: all 0.2s; }
+    .btn-hero:hover { background: #34d399; transform: scale(1.05); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+    .section { padding: 6rem 1.5rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .about { background: #f8fafc; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-img { border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15); overflow: hidden; max-height: 400px; object-fit: cover; }
+    .about h2 { font-size: 1.875rem; font-weight: 700; color: #1e293b; margin-bottom: 1.5rem; }
+    .about p { color: #64748b; font-size: 1.125rem; line-height: 1.75; margin-bottom: 1.5rem; }
+    .about ul { list-style: none; }
+    .about li { display: flex; gap: 0.75rem; margin-bottom: 1rem; color: #64748b; }
+    .about li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #059669; flex-shrink: 0; margin-top: 0.6rem; }
+    .about strong { color: #1e293b; }
+
+    .features h2 { font-size: 1.875rem; font-weight: 700; color: #1e293b; text-align: center; margin-bottom: 4rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    @media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } }
+    .card { background: white; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05); border: 1px solid #f1f5f9; transition: all 0.3s; }
+    .card:hover { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.08); border-color: #d1fae5; }
+    .card-icon { width: 56px; height: 56px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+    .card h3 { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin-bottom: 0.75rem; }
+    .card p { color: #64748b; line-height: 1.6; }
+
+    .footer { padding: 1.5rem; background: #1e293b; color: white; text-align: center; font-size: 0.875rem; }
+    .footer a { color: #34d399; }
+    .footer a:hover { text-decoration: underline; }
+
+    .scroll-reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">Care Connect</a>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="/register" class="btn-cta">Get Started</a>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Smart Rural Healthcare Monitoring Platform</h1>
+      <p>Book appointments, track health vitals, and manage digital medical records — all in one place for rural communities.</p>
+      <a href="/register" class="btn-hero">Get Started</a>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <div class="section-inner">
+      <div class="about-grid scroll-reveal">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800" alt="Healthcare" class="about-img">
+        <div>
+          <h2>About Care Connect</h2>
+          <p>Care Connect brings smart healthcare to rural areas. Our platform enables seamless appointment booking, continuous health monitoring, and secure digital medical records.</p>
+          <ul>
+            <li><strong>Appointment Booking</strong> — Schedule in-person or teleconsultation with local doctors.</li>
+            <li><strong>Continuous Monitoring</strong> — Track blood pressure, sugar, heart rate, and more.</li>
+            <li><strong>Digital Medical Records</strong> — Prescriptions, diagnosis, and lab reports in one place.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section features">
+    <div class="section-inner">
+      <h2 class="scroll-reveal">Our Services</h2>
+      <div class="features-grid">
+        <div class="card scroll-reveal">
+          <div class="card-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
+          <h3>Appointment Scheduling</h3>
+          <p>Book and manage appointments with doctors. Choose in-person or teleconsultation slots.</p>
+        </div>
+        <div class="card scroll-reveal">
+          <div class="card-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
+          <h3>Health Monitoring</h3>
+          <p>Log vitals and track trends. Get alerts for abnormal readings and risk assessment.</p>
+        </div>
+        <div class="card scroll-reveal">
+          <div class="card-icon"><svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+          <h3>Digital Prescriptions</h3>
+          <p>Access prescriptions, diagnosis history, and lab reports securely online.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="footer">
+    © 2026 Care Connect | Contact: <a href="mailto:careconnect@email.com">careconnect@email.com</a> | +91-1800-123-4567
+  </footer>
+
+  <script>
+    (function() {
+      const els = document.querySelectorAll('.scroll-reveal');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      els.forEach(el => obs.observe(el));
+    })();
+  </script>
+</body>
+</html>
